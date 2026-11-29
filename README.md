@@ -251,6 +251,7 @@
 
 ## Related lists
 
+- [Awesome AECO](https://github.com/awesome-aeco/Awesome-AECO): Open-source BIM, IFC, CAD and AEC software tools.
 - [Awesome CityGML](https://github.com/OloOcki/awesome-citygml): Open semantic 3D city models by country.
 - [OpenConstruction](https://www.openconstruction.org/): Catalog of construction and built-environment datasets.
 - [awesome-bim](https://github.com/SikongSphere/awesome-bim): BIM software, libraries and tools.
