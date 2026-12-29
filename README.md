@@ -2,19 +2,19 @@
 
 > A curated list of open datasets for Building Information Modeling (BIM) and the built environment.
 
-**[Search all 332 datasets on the website](https://nbharathik.github.io/awesome-bim-datasets/)** · [Recently added](https://nbharathik.github.io/awesome-bim-datasets/?sort=added) · [Suggest a dataset](https://github.com/nbharathik/awesome-bim-datasets/issues/new?template=add-dataset.yml)
+**[Search all 358 datasets on the website](https://nbharathik.github.io/awesome-bim-datasets/)** · [Recently added](https://nbharathik.github.io/awesome-bim-datasets/?sort=added) · [Suggest a dataset](https://github.com/nbharathik/awesome-bim-datasets/issues/new?template=add-dataset.yml)
 
 ## Contents
 
-- [BIM & IFC Models](#bim--ifc-models) (29)
-- [Point Clouds & Scan-to-BIM](#point-clouds--scan-to-bim) (45)
+- [BIM & IFC Models](#bim--ifc-models) (31)
+- [Point Clouds & Scan-to-BIM](#point-clouds--scan-to-bim) (46)
 - [Urban Point Clouds & Meshes](#urban-point-clouds--meshes) (32)
-- [Floorplans](#floorplans) (27)
+- [Floorplans](#floorplans) (29)
 - [3D City Models & Footprints](#3d-city-models--footprints) (53)
-- [Energy & Building Performance](#energy--building-performance) (49)
-- [Construction & Inspection](#construction--inspection) (44)
+- [Energy & Building Performance](#energy--building-performance) (57)
+- [Construction & Inspection](#construction--inspection) (55)
 - [Synthetic Buildings & Interiors](#synthetic-buildings--interiors) (21)
-- [BIM Benchmarks & Machine Learning](#bim-benchmarks--machine-learning) (32)
+- [BIM Benchmarks & Machine Learning](#bim-benchmarks--machine-learning) (34)
 - [Related lists](#related-lists)
 
 ## BIM & IFC Models
@@ -41,6 +41,7 @@
 | [IFC Schependomlaan](https://github.com/openBIMstandards/Archive-DataSetSchependomlaan) | Design, as-planned and as-built openBIM data of a Dutch housing project | 2016 | CC BY 4.0 | [Data](https://github.com/buildingsmart-community/Community-Sample-Test-Files/tree/main/IFC%202.3.0.1%20%28IFC%202x3%29/Schependomlaan) · [Paper](https://research.tue.nl/en/studentTheses/building-information-model-bim-based-process-mining/) |
 | [IFC Tunnel Deployment](https://github.com/bSI-InfraRoom/IFC-Tunnel-Deployment) | 64 test files for the draft IFC 4.4 tunnel extension, mostly from software vendors | 2023 | Not specified |  |
 | [ifcgym-synthetic](https://huggingface.co/datasets/wbw520wbw520/ifcgym-synthetic) | 3,400 synthetic IFC buildings from CubiCasa5K plans with generated editing tasks | 2026 | CC BY-NC 4.0 | [Paper](https://arxiv.org/abs/2611.22307) · [Code](https://github.com/wbw520/ifcgym) |
+| [Information Model Assurance (DfE)](https://github.com/DFE-EducationEstates/InformationModelAssurance) | 837 IDS rules of the UK Department for Education to check IFC models of schools | 2026 | CC BY 4.0 |  |
 | [KIT IFC Examples](https://www.ifcwiki.org/index.php?title=KIT_IFC_Examples) | Small IFC test models, among them FZK-Haus, Office Building and Smiley West |  | Free with attribution |  |
 | [MLIT Government Buildings BIM Model (Eizen BIM)](https://www.mlit.go.jp/gobuild/gobuild_tk6_000130.html) | Fictional five-storey government office in Revit: architecture, structure and MEP | 2024 | Custom (reuse allowed) | [Data](https://www.mlit.go.jp/gobuild/gobuild_tk6_000132.html) |
 | [Open IFC Model Repository](http://openifcmodel.cs.auckland.ac.nz/) | One of the first public IFC model repositories (~180 files) | 2010 | Varies | [Paper](https://researchspace.auckland.ac.nz/handle/2292/16583) |
@@ -50,6 +51,7 @@
 | [RWTH E3D DigitalHub Models](https://github.com/RWTH-E3D/DigitalHub) | Coordinated architecture and MEP IFC models of a real building, plus CFD variants | 2020 | MIT |  |
 | [SmartLivingEPC Public Building BIM Model and Measurements](https://zenodo.org/records/15782433) | IFC model of a university building in Tallinn with measured energy and indoor data | 2025 | CC BY 4.0 |  |
 | [TU Wien Escape Route IFC Test Models](https://researchdata.tuwien.ac.at/records/a185k-86v39) | Two IFC test buildings, one fictional and one real, for automated escape route checks | 2023 | CC BY 4.0 | [Data](https://researchdata.tuwien.ac.at/records/wzp90-dmf60) |
+| [US Air Force Standard Designs](https://www.wbdg.org/airforce/prototypes-standard-designs) | ~25 Revit models of US Air Force standard buildings such as dormitories, with drawings |  | Not specified |  |
 
 ## Point Clouds & Scan-to-BIM
 
@@ -67,6 +69,7 @@
 | [CRASLAB Indoor Point Cloud and BIM](https://zenodo.org/records/7948116) | Labelled university interiors (21 scans, 33 classes) with an as-built IFC model | 2023 | CC BY 4.0 | [Paper](https://doi.org/10.3390/data8060101) |
 | [CV4AEC Scan-to-BIM Challenge](https://cv4aec.github.io/cvpr2024) | Scans of 31 buildings, most with floorplans; 3D walls, columns and doors of 16 floors | 2021 | Not specified | [Data](https://github.com/GradientSpaces/cv4aec-challenge) |
 | [DeKH (German Hospital Dataset)](https://huggingface.co/datasets/RPTU-FGMB/DeKH) | 4 scans of 3 hospital buildings with semantic labels and handcrafted IFC models | 2026 | CC BY-NC-SA 4.0 | [Data](https://huggingface.co/datasets/RPTU-FGMB/DeKH/tree/main) · [Paper](https://arxiv.org/abs/2604.24311) · [Code](https://github.com/humantecheu/pystruct3d) |
+| [DURAARK Datasets](https://duraark.github.io/duraark-data/) | 25 IFC model sets and E57 point clouds of 26 sites; six buildings have both | 2015 | CC0 | [Paper](https://duraark.github.io/website/wp-content/uploads/2016/02/DURAARK_D8.7.pdf) |
 | [Gibson Database of Spaces](https://github.com/StanfordVL/GibsonEnv) | Meshes and panoramas of 572 scanned buildings, from homes and offices to museums | 2018 | Custom (non-commercial), on request | [Data](https://github.com/StanfordVL/GibsonEnv/blob/master/gibson/data/README.md) · [Paper](https://arxiv.org/abs/1808.10654) |
 | [Habitat-Matterport 3D (HM3D)](https://aihabitat.org/datasets/hm3d/) | 1,000 3D reconstructions of homes, offices and public spaces, 216 with object labels | 2021 | Custom (academic only), on request | [Data](https://matterport.com/partners/meta) · [Paper](https://arxiv.org/abs/2109.08238) · [Code](https://github.com/facebookresearch/habitat-matterport3d-dataset) |
 | [HePIC](https://github.com/LTTM/Scan-to-BIM) | Point clouds of two large heritage buildings with 8 classes labelled from BIM models | 2023 | CC BY-SA 4.0 | [Paper](https://doi.org/10.1109/ICIP49359.2023.10222064) |
@@ -87,7 +90,7 @@
 | [PICS](https://merizetm.github.io/PICS/) | 65B labelled points from simulated laser scans of 387 synthetic homes | 2026 | CC BY 4.0 | [Data](https://huggingface.co/datasets/merizetm/PICS) · [Paper](https://arxiv.org/abs/2612.30678) · [Code](https://github.com/merizetm/PICS_pointcloud_generation) |
 | [PSNet5](https://github.com/PointCloudYC/ResPointNet2#psnet5-dataset) | 80M points from 4 industrial scenes labelled as pipes, pumps, tanks and beams | 2022 | Custom (MITNC-1.1, excludes some AI companies) | [Paper](https://doi.org/10.1016/j.autcon.2021.103874) |
 | [Replica](https://github.com/facebookresearch/Replica-Dataset) | 18 photorealistic indoor reconstructions with semantic, glass and mirror labels | 2019 | Custom (research only) | [Paper](https://arxiv.org/abs/1906.05797) |
-| [S3DIS (Stanford 2D-3D-Semantics)](https://github.com/alexsax/2D-3D-Semantics) | Indoor point clouds of 6 office areas (271 rooms) with 13 semantic classes | 2016 | Custom (research only), on request | [Data](http://buildingparser.stanford.edu/dataset.html) · [Paper](https://arxiv.org/abs/1702.01105) |
+| [S3DIS (Stanford 2D-3D-Semantics)](https://github.com/alexsax/2D-3D-Semantics) | Indoor point clouds of 6 office areas (271 rooms) with 13 semantic classes | 2016 | Custom (research only), on request | [Data](https://sdss.redivis.com/datasets/9q3m-9w5pa1a2h) · [Paper](https://arxiv.org/abs/1702.01105) |
 | [ScanNet](https://github.com/ScanNet/ScanNet) | 1,513 RGB-D indoor scans with meshes and instance-level semantic labels | 2017 | Custom (non-commercial), on request | [Paper](https://arxiv.org/abs/1702.04405) |
 | [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/) | Laser scans, DSLR images and iPhone RGB-D of 1,006 indoor scenes with dense labels | 2023 | Custom (non-commercial), on request | [Paper](https://arxiv.org/abs/2308.11417) · [Code](https://github.com/scannetpp/scannetpp) |
 | [ScanNet200](https://rozdavid.github.io/scannet200) | 200-class semantic and instance segmentation benchmark on ScanNet scans | 2022 | Custom (ScanNet terms), on request | [Data](https://github.com/ScanNet/ScanNet/tree/master/BenchmarkScripts/ScanNet200) · [Paper](https://arxiv.org/abs/2204.07761) · [Code](https://github.com/RozDavid/LanguageGroundedSemseg) |
@@ -148,10 +151,11 @@
 | [C3 (C3Po)](https://c3po-correspondence.github.io/) | 648 floorplans of 597 landmarks matched point by point to 85,000 photos | 2025 | Not specified | [Data](https://huggingface.co/datasets/kwhuang/C3) · [Paper](https://arxiv.org/abs/2511.18559) · [Code](https://github.com/c3po-correspondence/C3Po) |
 | [CubiCasa5K](https://github.com/CubiCasa/CubiCasa5k) | 5,000 floorplan images with SVG annotations in 80+ categories | 2019 | CC BY-NC 4.0 / CC BY-NC-SA 4.0 | [Data](https://zenodo.org/records/2613548) · [Paper](https://arxiv.org/abs/1904.01920) |
 | [CVC-FP](https://dag.cvc.uab.es/dataset/cvc-fp-database-for-structural-floor-plan-analysis/) | 122 scanned floorplans in 4 styles with wall, door and room labels | 2015 | CC BY-NC 4.0 | [Paper](https://doi.org/10.1007/s10032-014-0236-5) |
+| [FLOORA](https://huggingface.co/datasets/ADSKAILab/floora_dataset) | 3.9M synthetic floor plates of apartment blocks as text: units, corridors and cores | 2026 | ODbL | [Paper](https://arxiv.org/abs/2609.36064) · [Code](https://github.com/AutodeskAILab/floora) |
 | [FloorPlanCAD](https://floorplancad.github.io/) | 15,663 CAD drawing tiles cut from real floorplans with line-level symbol labels | 2021 | CC BY-NC 4.0 | [Paper](https://arxiv.org/abs/2105.07147) |
 | [HABS/HAER/HALS Collection](https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/) | Measured drawings, photos and histories of 43,000+ historic US structures and sites | 1997 | Public domain |  |
 | [HouseExpo](https://github.com/TeaganLi/HouseExpo) | 35,126 2D layouts of hand-designed virtual houses from SUNCG, for robot navigation | 2019 | MIT | [Paper](https://arxiv.org/abs/1903.09845) |
-| [KTH Campus Floor Plans](https://www.csc.kth.se/~aydemir/floorplans.html) | 165 floorplans of 39 university buildings as XML with rooms, walls, doors and windows | 2012 | Not specified | [Data](https://huggingface.co/datasets/lericson/kth-floorplans) · [Paper](https://doi.org/10.1109/IROS.2012.6386110) · [Code](https://github.com/alperaydemir/libfloorplan) |
+| [KTH Campus Floor Plans](https://huggingface.co/datasets/lericson/kth-floorplans) | 165 floorplans of 39 university buildings as XML with rooms, walls, doors and windows | 2012 | Not specified | [Paper](https://doi.org/10.1109/IROS.2012.6386110) · [Code](https://github.com/alperaydemir/libfloorplan) |
 | [Labeled Floorplan Patches (TUM)](https://mediatum.ub.tum.de/1766395) | ~16,650 floorplan patches (hand-drawn, CAD, BIM) with building material masks | 2025 | CC BY-SA |  |
 | [LIFULL HOME'S Dataset](https://www.nii.ac.jp/dsc/idr/en/lifull/) | 5.3M Japanese rentals with floorplan images, plus 10M listings from 2018 to 2024 | 2015 | Custom (academic only), on request |  |
 | [MLSTRUCT-FP](https://github.com/MLSTRUCT/MLStructFP) | 954 multi-unit floorplan images with wall polygon annotations | 2023 | Not specified, on request | [Data](https://forms.gle/HigdGxngnTEvnNC37) · [Paper](https://doi.org/10.1016/j.autcon.2023.105132) · [Code](https://github.com/MLSTRUCT/MLStructFP_benchmarks) |
@@ -162,6 +166,7 @@
 | [ROBIN](https://github.com/gesstalt/ROBIN) | 510 floorplans with 3, 4 or 5 rooms for retrieval, plus a hand-drawn sketch of each | 2017 | GPL-3.0 | [Paper](https://doi.org/10.1109/ICDAR.2017.76) |
 | [RPLAN](https://ustc-gcl-f.github.io/projects/DeepLayout/index.html) | 80k+ annotated residential floorplans for layout generation | 2019 | Custom (research only), on request | [Data](https://docs.google.com/forms/d/e/1FAIpQLSfwteilXzURRKDI5QopWCyOGkeb_CFFbRwtQ0SOPhEg0KGSfw/viewform) · [Paper](https://doi.org/10.1145/3355089.3356556) |
 | [SESYD Floorplans](http://mathieu.delalandre.free.fr/projects/sesyd/) | 1,000 synthetic floorplans with symbol-level ground truth | 2010 | Free for research | [Data](http://mathieu.delalandre.free.fr/projects/sesyd/symbols/floorplans.html) · [Paper](https://doi.org/10.1007/s10032-010-0120-x) |
+| [SlugTrails](https://github.com/Head-inthe-Cloud/SlugTrails) | CAD floorplans of six campus floors with aligned walking videos and point clouds | 2026 | CC BY-NC 4.0 | [Data](https://huggingface.co/datasets/Head-inthe-Cloud/SlugTrails) · [Paper](https://arxiv.org/abs/2609.19876) |
 | [StructGAN Shear Wall Layouts](https://github.com/wenjie-liao/StructGAN_v1) | 193 residential floorplans, each paired with the same plan showing its shear walls | 2020 | Not specified | [Data](https://github.com/wenjie-liao/StructGAN_v1/tree/master/0_datasets) · [Paper](https://doi.org/10.1016/j.autcon.2021.103931) |
 | [Swiss Dwellings](https://zenodo.org/records/7788422) | Geometry and simulated light, view and noise of ~45,000 apartments in ~3,100 buildings | 2022 | CC BY 4.0 |  |
 | [Tell2Design](https://github.com/LengSicong/Tell2Design) | 80,788 residential RPLAN floorplans paired with natural-language design descriptions | 2023 | CC BY-NC 4.0 | [Data](https://drive.google.com/file/d/1ZkoDAE72qy-62nO_kul7YSVT0v5Xz87R/view?usp=sharing) · [Paper](https://aclanthology.org/2023.acl-long.820/) |
@@ -232,6 +237,7 @@
 
 | Dataset | Description | Year | License | Links |
 | --- | --- | --- | --- | --- |
+| [AAU and Empa NEST Operational Building Data](https://doi.org/10.5281/zenodo.16902049) | 1,000+ sensor and meter series (energy, HVAC, rooms) of a Danish and a Swiss building | 2025 | CC BY 4.0 | [Paper](https://doi.org/10.1016/j.dib.2026.112719) |
 | [ADRENALIN](https://doi.org/10.5281/zenodo.15012287) | Energy data from 371 main and sub-meters in 17 buildings in Europe and Australia | 2025 | CC BY 4.0 | [Paper](https://doi.org/10.5281/zenodo.18784136) |
 | [AlphaBuilding Synthetic Dataset](https://lbnl-eta.github.io/AlphaBuilding-SyntheticDataset/) | 1,395 annual EnergyPlus simulations of a medium-sized US office in 10-minute steps | 2021 | CC BY 4.0 | [Data](https://data.openei.org/submissions/2977) · [Paper](https://doi.org/10.1038/s41597-021-00989-6) · [Code](https://github.com/LBNL-ETA/AlphaBuilding-SyntheticDataset) |
 | [AMPds2](https://doi.org/10.7910/DVN/FIE0S4) | Two years of electricity, water and gas data from one Canadian house | 2016 | CC BY 4.0 | [Paper](https://www.nature.com/articles/sdata201637) |
@@ -240,6 +246,7 @@
 | [ASHRAE Global Occupant Behavior Database](https://ashraeobdatabase.com/) | 34 field datasets on occupant presence and window, thermostat and light use | 2022 | CC BY 4.0 | [Data](https://doi.org/10.6084/m9.figshare.16920118) · [Paper](https://doi.org/10.1038/s41597-022-01475-3) |
 | [ASHRAE Global Thermal Comfort Database II](https://github.com/CenterForTheBuiltEnvironment/ashrae-db-II) | 109,033 indoor climate measurements paired with occupant comfort votes, 29 countries | 2018 | CC BY 4.0 | [Data](https://doi.org/10.6078/D1F671) · [Paper](https://doi.org/10.1016/j.buildenv.2018.06.022) |
 | [ASHRAE Great Energy Predictor III](https://www.kaggle.com/c/ashrae-energy-prediction) | Kaggle competition on hourly meter data of 1,449 buildings from Building Data Genome 2 | 2019 | Kaggle rules, free account | [Paper](https://arxiv.org/abs/2007.06933) · [Code](https://github.com/buds-lab/ashrae-great-energy-predictor-3-solution-analysis) |
+| [BECCS (Bremen Energy Consumption Catalogue)](https://doi.org/10.24406/fordatis/468) | Metered yearly heating energy and building data of nearly 90,000 buildings in Bremen | 2026 | CC BY-NC 4.0 |  |
 | [BOPTEST](https://ibpsa.github.io/project1-boptest/) | Building emulators and scenarios for benchmarking HVAC control | 2021 | BSD-style | [Data](https://github.com/ibpsa/project1-boptest) · [Paper](https://doi.org/10.1080/19401493.2021.1986574) |
 | [Building Data Genome Project 1](https://github.com/buds-lab/the-building-data-genome-project) | Hourly electricity data from 507 buildings, superseded by Building Data Genome 2 | 2017 | MIT | [Paper](https://doi.org/10.1016/j.egypro.2017.07.400) |
 | [Building Data Genome Project 2](https://github.com/buds-lab/building-data-genome-project-2) | Hourly data from 3,053 meters in 1,636 non-residential buildings | 2020 | CC BY-SA 4.0 | [Paper](https://www.nature.com/articles/s41597-020-00712-x) |
@@ -261,17 +268,22 @@
 | [EnergyPlus Example Files](https://energyplus.net/) | Nearly 800 example IDF energy models shipped with EnergyPlus | 2001 | BSD-style | [Data](https://github.com/NatLabRockies/EnergyPlus/tree/develop/testfiles) |
 | [GBDB CarbEnMats (Global Buildings Database)](https://github.com/mroeck/CarbEnMats-Buildings) | Life cycle carbon of 1,294 building case studies, some with energy and material data | 2023 | GPL-3.0 | [Data](https://zenodo.org/records/13221978) · [Paper](https://doi.org/10.5281/zenodo.8378938) |
 | [Harmonised EU27 Building Archetype Database (KU Leuven)](https://doi.org/10.48804/VXJUEW) | Life cycle inventories and impacts of 10,000+ building archetypes in all EU countries | 2025 | CC BY 4.0 | [Paper](https://doi.org/10.1038/s41597-026-08716-9) |
+| [HEAPO](https://doi.org/10.5281/zenodo.15056918) | Smart meter data of 1,408 Swiss homes with heat pumps, plus 410 inspection reports | 2025 | CC BY 4.0 | [Paper](https://arxiv.org/abs/2503.16993) · [Code](https://github.com/tbrumue/heapo) |
+| [Historical Construction Assemblies of Danish Residential Buildings](https://zenodo.org/records/24926696) | CAD drawings of 385 historical foundation, floor, roof and wall types of Danish homes | 2026 | CC BY 4.0 |  |
 | [HKUST Campus Smart Meter Database](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd5h6) | Electricity data from about 1,400 meters in 20+ Hong Kong campus buildings, 2.5 years | 2024 | CC0 | [Paper](https://doi.org/10.1038/s41597-024-04106-1) · [Code](https://github.com/LiMingchen159/HKUST_Meter_Brick) |
 | [HOT: HVAC Operations Transfer](https://huggingface.co/datasets/BuildingBench/HOT) | 159,744 EnergyPlus building and weather pairs to test HVAC control across buildings | 2025 | MIT | [Paper](https://doi.org/10.1145/3736425.3770110) |
+| [HouseZero One-Year Dataset](https://doi.org/10.6084/m9.figshare.30260233) | A year of one-minute data from 190 sensors in a small naturally ventilated US office | 2026 | CC BY 4.0 | [Paper](https://doi.org/10.1038/s41597-026-07720-3) |
 | [Hydronic Heating Systems in 216 Commercial Buildings](https://datadryad.org/dataset/doi:10.5061/dryad.t4b8gtj8n) | Water temperature, flow and heating load logs from 49 US organisations, 2014 to 2023 | 2024 | CC0 | [Paper](https://doi.org/10.1016/j.enbuild.2024.114543) |
 | [IDEAL Household Energy Dataset](https://doi.org/10.7488/ds/2836) | Electricity, gas, room climate and survey data from 255 UK homes | 2021 | CC BY 4.0 | [Paper](https://www.nature.com/articles/s41597-021-00921-y) |
 | [LBNL Building 59](https://doi.org/10.7941/D1N33Q) | Three years of office energy, HVAC and occupancy data with a Brick model | 2022 | CC0 | [Paper](https://doi.org/10.1038/s41597-022-01257-x) · [Code](https://github.com/LBNL-ETA/Data-Cleaning) |
 | [LBNL Fault Detection and Diagnostics Datasets](https://faultdetection.lbl.gov/data/) | 257 labelled HVAC fault cases in seven system types from simulation, lab and field | 2020 | CC BY 4.0 | [Data](https://data.openei.org/submissions/5763) · [Paper](https://doi.org/10.1038/s41597-023-02197-w) |
 | [Model America (AutoBEM)](https://doi.org/10.15485/2283980) | OpenStudio and EnergyPlus models for 122.1M US buildings, zipped by county | 2021 | Not specified | [Paper](https://doi.org/10.1016/j.scs.2026.107700) |
+| [Mortar](https://huggingface.co/datasets/gtfierro/mortar) | Brick graphs of 44 anonymised North American buildings, 36 linked to sensor series | 2018 | Not specified | [Data](https://huggingface.co/datasets/gtfierro/mortargraphs) · [Paper](https://doi.org/10.1145/3276774.3276796) |
 | [NEBULA (Neighbourhood Energy, Buildings, and Urban Landscapes)](https://doi.org/10.17863/CAM.113850.2) | Energy use and building stock data for over 600,000 postcodes in England and Wales | 2026 | CC BY 4.0 | [Paper](https://doi.org/10.1038/s41597-026-07621-5) · [Code](https://github.com/graceebc9/NebulaDataset) |
 | [NRCan Housing Archetypes](https://github.com/canmet-energy/housing-archetypes) | Energy models (HOT2000) of 6,828 existing and 456 new Canadian house archetypes | 2021 | Open Government Licence (Canada) |  |
 | [NYC Building Energy Benchmarking (LL84)](https://data.cityofnewyork.us/Environment/NYC-Building-Energy-and-Water-Data-Disclosure-for-/5zyy-y8am) | Annual energy and water use of large NYC buildings under Local Law 84 | 2012 | NYC open data |  |
 | [Occupancy Detection (UCI)](https://archive.ics.uci.edu/dataset/357/occupancy+detection) | 20,560 office sensor readings labelled as occupied or empty | 2016 | CC BY 4.0 | [Paper](https://doi.org/10.1016/j.enbuild.2015.11.071) · [Code](https://github.com/LuisM78/Occupancy-detection-data) |
+| [Open223 Models](https://models.open223.info/) | 21 semantic models (ASHRAE 223P) of example buildings, labs, HVAC and lighting systems | 2023 | Not specified | [Code](https://github.com/open223/models.open223.info) |
 | [ÖKOBAUDAT](https://www.oekobaudat.de/en.html) | Official German life cycle assessment data for building materials to EN 15804 | 2009 | Custom (no modified copies) | [Data](https://www.oekobaudat.de/en/service/downloads.html) |
 | [RASMI (Regional Assessment of Buildings' Material Intensities)](https://zenodo.org/records/10782341) | Ranges of material mass per floor area for 8 materials, 12 building types, 32 regions | 2023 | CC BY 4.0 | [Paper](https://doi.org/10.1038/s41597-024-03190-7) · [Code](https://github.com/TomerFishman/MaterialIntensityEstimator) |
 | [RECS Microdata](https://www.eia.gov/consumption/residential/) | US home energy survey microdata: 18,496 homes (2020) plus a preliminary 2024 file | 2023 | Public domain | [Data](https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata) |
@@ -280,6 +292,7 @@
 | [Smart Buildings Control Suite (Google)](https://smart-buildings-control-suite.github.io/) | HVAC data from 11 US commercial buildings, 1 to 4 years each, plus a simulator | 2024 | CC BY 4.0 | [Data](https://huggingface.co/datasets/Jgoldfeder/smart-buildings) · [Paper](https://arxiv.org/abs/2410.03756) · [Code](https://github.com/google/sbsim) |
 | [Smart Company Building Energy Dataset (Honda)](https://datadryad.org/dataset/doi:10.5061/dryad.73n5tb363) | Six years of data from 72 energy meters and 9 heat meters at a Honda site in Germany | 2024 | CC0 | [Paper](https://arxiv.org/abs/2503.11469) · [Code](https://github.com/HRI-EU/MonitoringDatasetAnalysis) |
 | [TABULA Tables (tabuladata)](https://github.com/IWUGERMANY/tabuladata) | Typical constructions, U-values and heating systems of homes in 20 European countries | 2023 | CC BY 4.0 | [Paper](https://doi.org/10.1016/j.enbuild.2016.06.094) |
+| [Two University Apartment Buildings: Post-Retrofit Dataset](https://doi.org/10.6084/m9.figshare.30977119) | A year of energy, indoor climate and HVAC data from 16 US flats after a deep retrofit | 2026 | CC BY 4.0 | [Paper](https://doi.org/10.1038/s41597-026-08106-1) |
 | [UK-DALE](https://jack-kelly.com/data/) | Whole-home and appliance electricity data from 5 UK homes | 2015 | CC BY 4.0 | [Data](https://doi.org/10.5286/UKERC.EDC.000004) · [Paper](https://arxiv.org/abs/1404.0284) · [Code](https://github.com/JackKelly/UK-DALE_metadata) |
 
 ## Construction & Inspection
@@ -291,6 +304,7 @@
 | [AIDCON](https://www.ai2lab.org/aidcon/) | 2,155 UAV images with pixel labels for 9,563 construction machines in nine classes | 2024 | CC BY-NC 4.0, on request | [Paper](https://doi.org/10.3390/rs16173295) |
 | [ArchScanLib](https://doi.org/10.17863/CAM.114586) | Laser scans of 16 ageing masonry arch bridges and viaducts in the UK | 2025 | CC BY 4.0 | [Paper](https://doi.org/10.1061/jsendh.steng-15095) |
 | [BD3 (Building Defects Detection Dataset)](https://github.com/Praveenkottari/BD3-Dataset) | 3,965 building surface images with six defect types | 2024 | Not specified, free account | [Data](https://www.kaggle.com/datasets/praveenkottari/bd3-dataset-for-building-defect-detection) · [Paper](https://doi.org/10.1145/3671127.3698789) |
+| [CIS (Construction Instance Segmentation)](https://github.com/XZ-YAN/CIS-Dataset) | 61K site images with 114K masks of workers, precast components and seven machine types | 2023 | CC BY-NC 4.0, free account | [Data](https://www.alipan.com/s/zPCWUKibWGj) · [Paper](https://doi.org/10.1016/j.autcon.2023.105083) |
 | [CODD (Construction and Demolition Waste Object Detection Dataset)](https://data.mendeley.com/datasets/wds85kt64j/3) | 3,129 images of waste at a recycling plant with 16,545 boxes and masks in ten classes | 2023 | CC BY 4.0 | [Paper](https://doi.org/10.1016/j.wasman.2024.02.017) |
 | [CODEBRIM](https://zenodo.org/records/2620293) | 1,590 bridge images with multi-label annotations of five concrete defect classes | 2019 | Custom (non-commercial) | [Paper](https://arxiv.org/abs/1904.08486) · [Code](https://github.com/ccc-frankfurt/meta-learning-CODEBRIM) |
 | [Color Helmet and Vest (CHV)](https://github.com/ZijianWang-ZW/PPE_detection) | 1,330 site images with boxes for workers, vests and four helmet colours | 2020 | Free with citation | [Paper](https://doi.org/10.3390/s21103478) |
@@ -300,6 +314,7 @@
 | [ConSLAM](https://github.com/mac137/ConSLAM) | Five LiDAR, RGB and IMU sequences of one construction site with ground-truth scans | 2022 | Custom (academic only) | [Paper](https://doi.org/10.1007/978-3-031-25082-8_21) |
 | [ConstructCIE](https://github.com/lab-flair/ConstructCIE) | 530 OSHA construction accident reports with causes and evidence marked by experts | 2026 | Not specified | [Data](https://huggingface.co/datasets/lab-flair/constructcie) · [Paper](https://arxiv.org/abs/2608.06495) |
 | [Construction Safety Dataset (CSDataset)](https://github.com/zhenhuiou/Construction-Safety-Dataset-CSDataset) | 53,550 OSHA injury records with narratives and weather, 10,299 flagged as construction | 2025 | Not specified | [Paper](https://arxiv.org/abs/2508.09203) |
+| [Construction Traversability Dataset](https://huggingface.co/datasets/manojkarnekar/construction-traversability-dataset) | Four robot runs on two construction sites (LiDAR, RGB-D) and 506 labelled frames | 2026 | CC BY-NC 4.0 | [Data](https://huggingface.co/datasets/manojkarnekar/construction-rosbags) · [Paper](https://arxiv.org/abs/2610.05505) |
 | [ConstructionSite 10k](https://huggingface.co/datasets/LouisChen15/ConstructionSite) | 10,013 site images from MOCS with captions, safety rule violations and object boxes | 2025 | CC BY-NC 4.0, free account | [Paper](https://arxiv.org/abs/2508.11011) |
 | [Cracks in Steel Bridges (CSB)](https://doi.org/10.4121/6162a9b6-2a20-4600-8207-e9dcd53a264a) | 1,055 images of steel bridges, 755 of them with pixel-level fatigue crack masks | 2024 | CC BY-NC-ND 4.0 | [Paper](https://arxiv.org/abs/2403.17725) |
 | [Cracks in the Foundation (CiF)](https://huggingface.co/datasets/ibm-research/cif-dataset) | 12,896 inspection images, mainly of bridges, with 103,827 masks for six defect classes | 2026 | CDLA Permissive 2.0 | [Paper](https://arxiv.org/abs/2605.18413) |
@@ -312,7 +327,10 @@
 | [Hardhat (Hard Hat Workers)](https://doi.org/10.7910/DVN/7CBGOS) | ~7,000 images with boxes for heads with and without hard hats | 2019 | CC0 | [Paper](https://doi.org/10.3390/s20071868) |
 | [Hilti SLAM Challenge Datasets](https://hilti-challenge.com/) | LiDAR, camera and IMU sequences of sites, offices and labs with mm-level ground truth | 2021 | CC BY-NC-SA 3.0 | [Data](https://huggingface.co/datasets/Hilti-Research/hilti-slam-challenge-2021) · [Paper](https://arxiv.org/abs/2109.11316) · [Code](https://github.com/Hilti-Research/Hilti-SLAM-Challenge-2021) |
 | [Hilti-Trimble-Oxford Dataset (SLAM Challenge 2026)](https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026) | 30 recordings with a 360° camera on ten floors of one building site, plus floorplans | 2026 | CC BY-NC-SA 3.0 | [Data](https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026) · [Paper](https://arxiv.org/abs/2607.06464) |
+| [HOUSED](https://doi.org/10.57760/sciencedb.28941) | 26,984 photos of ageing homes in a Chinese city with 89,221 boxes for 19 defect types | 2026 | Not specified | [Paper](https://www.nature.com/articles/s41597-026-09049-3) |
 | [IoC3D](https://doi.org/10.5281/zenodo.20386113) | Labelled scans of three structures during assembly, with the as-planned 3D models | 2026 | CC BY 4.0 |  |
+| [KW51 Railway Bridge Monitoring Data](https://doi.org/10.5281/zenodo.3745913) | 15 months of sensor data from a steel railway bridge before and after strengthening | 2020 | CC BY-NC-SA 4.0 | [Paper](https://doi.org/10.1061/(ASCE)BE.1943-5592.0001668) |
+| [LCDW (Localized Construction and Demolition Waste Dataset)](https://doi.org/10.17632/hcvjz9mbxg) | 976 photos of construction waste piles with 135,639 masks in ten material classes | 2026 | CC BY 4.0 | [Paper](https://doi.org/10.1016/j.aei.2026.105480) |
 | [MACO (Material Counting in Construction)](https://zenodo.org/records/17165968) | 4,426 site photos with 563,595 labelled pieces of seven materials, made for counting | 2026 | CC BY 4.0 | [Paper](https://doi.org/10.1061/JCEMD4.COENG-17693) |
 | [MBDD2025](https://zenodo.org/records/15622584) | 14,471 drone images of building surfaces with boxes for five defect types | 2025 | CC BY 4.0 | [Paper](https://doi.org/10.1038/s41597-025-06318-5) |
 | [MOCS (Moving Objects in Construction Sites)](http://www.anlab340.com/Archives/IndexArctype/index/t_id/17.html) | 41,668 site images, 23,404 released with labels in 13 classes of workers and machinery | 2021 | Custom (research only), on request | [Data](https://www.wjx.cn/vm/wWGwSOc.aspx) · [Paper](https://doi.org/10.1016/j.autcon.2020.103482) |
@@ -320,16 +338,22 @@
 | [OpenTrench3D](https://github.com/SimonBuusJensen/OpenTrench3D) | 310 labelled point clouds of open trenches with water and district heating pipes | 2024 | CC BY-NC 4.0, free account | [Data](https://www.kaggle.com/datasets/hestogpony/opentrench3d/data) · [Paper](https://arxiv.org/abs/2404.07711) |
 | [PEER Hub ImageNet (PHI-Net)](https://apps.peer.berkeley.edu/phi-net/) | 36,413 images of structures labelled by material, component, damage type and severity | 2019 | CC BY-NC-SA 4.0, on request | [Data](https://apps.peer.berkeley.edu/phi-net/?page_id=1304) · [Paper](https://doi.org/10.1061/(ASCE)ST.1943-541X.0002745) |
 | [Pictor-v3](https://github.com/ciber-lab/pictor-ppe) | 774 crowd-sourced images of construction workers labelled for hard hats and vests | 2020 | Not specified | [Paper](https://doi.org/10.1016/j.autcon.2020.103085) |
+| [Precast Box-Girder Point Cloud Dataset (PBGD)](https://doi.org/10.5281/zenodo.21230610) | Laser scans of precast box girders with labels for eight parts, plus clouds from BIM | 2026 | CC BY 4.0 |  |
 | [RefSite3D](https://doi.org/10.5281/zenodo.20285731) | Labelled scans of a modular building in five assembly states with as-planned 3D models | 2026 | CC BY 4.0 |  |
-| [Rohbau3D](https://github.com/RauchLukas/rohbau3d) | 504 laser scans of 14 construction sites, 12.5B points in 17 element classes | 2025 | CC BY 4.0 | [Data](https://open-data.unibw.de/dataset.xhtml?persistentId=doi:10.60776/ZWJFI4) · [Paper](https://doi.org/10.1038/s41597-025-05827-7) |
+| [ResCD-CSI](https://doi.org/10.6084/m9.figshare.30325087) | 8,441 photos of house construction with 16,365 boxes, sorted by MasterFormat division | 2026 | CC BY 4.0 | [Paper](https://arxiv.org/abs/2610.25535) · [Code](https://github.com/sarbel-org/ResCD-CSI) |
+| [Rohbau3D](https://github.com/RauchLukas/rohbau3d) | 504 laser scans of 14 construction sites, 12.5B points in 17 element classes | 2025 | CC BY 4.0 | [Data](https://doi.org/10.60776/ZWJFI4) · [Paper](https://doi.org/10.1038/s41597-025-05827-7) |
+| [RoofAnomaly-10](https://doi.org/10.5281/zenodo.21701320) | 7,937 RGB and thermal drone images of 25 campus roofs with boxes for ten anomaly types | 2026 | CC BY 4.0 |  |
 | [SafeBuild-Bench](https://safebuild.github.io/gems/) | 3,314 construction site images with expert-checked hazard questions or descriptions | 2026 | CC BY 4.0 | [Data](https://huggingface.co/datasets/peter23333/SafeBuild-Bench) · [Paper](https://arxiv.org/abs/2608.00068) · [Code](https://github.com/safebuild/gems) |
 | [SDNET2018](https://digitalcommons.usu.edu/all_datasets/48/) | 56,000+ cracked and intact concrete images from bridges, walls and pavements | 2018 | CC BY 4.0 | [Paper](https://doi.org/10.1016/j.dib.2018.11.015) |
 | [SDNET2021](https://commons.und.edu/data/19/) | Impact echo, radar and infrared data of five bridge decks with labelled delamination | 2021 | Not specified | [Paper](https://doi.org/10.3390/infrastructures7090107) |
+| [SemanticBridge](https://github.com/mvg-inatech/3d_bridge_segmentation) | Laser scans of 20 bridges in the UK and Germany with point labels in eight classes | 2025 | CC BY 4.0 | [Data](https://zenodo.org/records/18738225) · [Paper](https://arxiv.org/abs/2512.15369) |
 | [SIP (Sites in Pieces)](https://zenodo.org/records/17667735) | 40 terrestrial laser scans of a construction site with point labels in 23 classes | 2025 | CC BY-NC 4.0 | [Paper](https://arxiv.org/abs/2512.09062) · [Code](https://github.com/syoi92/SIP_dataset) |
 | [SODA (Site Object Detection dAtaset)](https://linjiarui.net/en/portfolio/2022-02-22-SODA-site-object-detection-dataset-for-deep-learning-in-construction) | ~20k site images with 286k boxes of workers, materials and machines | 2022 | Not specified | [Paper](https://arxiv.org/abs/2202.09554) |
 | [Structural Defects Dataset (S2DS)](https://github.com/ben-z-original/s2ds) | 743 concrete surface images with pixel labels for cracks, spalling and corrosion | 2022 | Custom (academic only) | [Paper](https://doi.org/10.1007/978-3-031-16788-1_21) · [Code](https://github.com/ben-z-original/detectionhma) |
 | [TACK Tunnel Data (TTD)](https://huggingface.co/datasets/TACK-project/TACK_Tunnel_Data) | 3,774 images of three tunnel linings, 1,185 with masks of cracks, water or leaching | 2025 | Not specified | [Paper](https://arxiv.org/abs/2512.14477) |
 | [TBBR (Thermal Bridges on Building Rooftops)](https://zenodo.org/records/7022736) | 926 drone images with RGB, thermal and height channels and 6,927 thermal bridge labels | 2021 | CC BY 4.0 | [Paper](https://doi.org/10.1038/s41597-023-02140-z) · [Code](https://github.com/Helmholtz-AI-Energy/TBBRDet) |
+| [Virginia Tech Structural Inspection Datasets](https://github.com/beric7/structural_inspection_main/tree/main/Dev_open_source_datasets) | Four bridge photo sets (440 to 3,817 images): cracks, materials, corrosion and details | 2021 | CC0 | [Paper](https://doi.org/10.1061/(ASCE)CP.1943-5487.0001045) |
+| [VTT-ConIot](https://doi.org/10.5281/zenodo.4683702) | Wearable motion sensor data of 13 people doing 16 construction tasks in a lab | 2021 | CC BY 4.0 | [Paper](https://doi.org/10.3390/su14010220) |
 
 ## Synthetic Buildings & Interiors
 
@@ -371,6 +395,7 @@
 | [BIMCompNet](https://bimcompnet-606lab.xaut.edu.cn/) | 1.2M IFC components in 86 classes as meshes, images, point clouds, voxels and graphs | 2025 | Not specified, on request | [Data](https://huggingface.co/datasets/YaMiSo1995/BIMCompNet_100-samplesubset) · [Paper](https://doi.org/10.1145/3746027.3758238) · [Code](https://github.com/Yang-Mingsong/BIMCompNet) |
 | [BIMGEOM](https://doi.org/10.7910/DVN/YK86XK) | Component meshes from 22 BIM models exported via IFC, for shape classification | 2021 | CC0 | [Paper](https://doi.org/10.35490/EC3.2021.168) |
 | [BRISE-plandok](https://github.com/recski/brise-plandok) | 250 Vienna zoning documents in German, 7,049 sentences annotated with rule attributes | 2021 | MIT | [Paper](https://doi.org/10.1007/s10579-024-09747-7) |
+| [Build2SPARQL](https://doi.org/10.5281/zenodo.20451473) | 30,680 AI-written questions with 6,136 SPARQL queries on 201 building knowledge graphs | 2026 | CC BY-NC 4.0 | [Paper](https://arxiv.org/abs/2610.00224) |
 | [BuildingNet](https://buildingnet.org/) | 2,000 building meshes with 292k labelled semantic parts in 31 classes | 2021 | Custom (research only), on request | [Paper](https://arxiv.org/abs/2110.04955) · [Code](https://github.com/buildingnet/buildingnet_dataset) |
 | [BuildingQA](https://github.com/INFERLab/BuildingQA) | 188 questions answered by 27 SPARQL queries on knowledge graphs of four buildings | 2025 | Not specified | [Paper](https://doi.org/10.1145/3736425.3770097) |
 | [BuiltBench](https://github.com/mehrzadshm/built-bench-paper) | Retrieval and clustering tests on IFC and Uniclass product texts for embedding models | 2024 | CC BY-ND 4.0 / CC BY-NC-ND 4.0 | [Paper](https://arxiv.org/abs/2411.12056) |
@@ -380,6 +405,7 @@
 | [CodeIFC](https://huggingface.co/datasets/HFH0316/CodeIFC) | 27,142 IFC questions with Python query code, 8,761 on 35 public IFC-Bench models | 2026 | CC BY 4.0 | [Code](https://github.com/HFH0316/CodeIFC) |
 | [DrafterBench](https://github.com/Eason-Li-AIS/DrafterBench) | 1,920 text instructions to revise civil engineering drawings, with reference code | 2025 | MIT | [Data](https://huggingface.co/datasets/Eason666/DrafterBench) · [Paper](https://arxiv.org/abs/2507.11527) |
 | [DreamHouse](https://luluyuyuyang.github.io/dreamhouse/) | 1,200 tasks to rebuild timber-frame houses from five views, with ten structural checks | 2026 | Custom (research only) | [Data](https://drive.google.com/drive/folders/1hY4xohyQ7IxxQSG5tz0U-e6OZOdGOV3b?usp=drive_link) · [Paper](https://arxiv.org/abs/2603.24866) · [Code](https://github.com/SalesforceAIResearch/DreamHouse) |
+| [EngiWorld](https://github.com/Hongcheng-Gao/EngiWorld) | 210 BIM and energy modelling tasks for AI agents, part of 1,301 engineering tasks | 2026 | MIT | [Data](https://huggingface.co/datasets/HongchengGao/EngiWorld-Tasks) · [Paper](https://arxiv.org/abs/2609.37686) |
 | [FloorplanQA](https://huggingface.co/datasets/OldDelorean/FloorplanQA-Layouts) | 16,000 spatial reasoning questions over 2,000 structured room layouts | 2025 | CC BY-NC 4.0 | [Paper](https://arxiv.org/abs/2507.07644) · [Code](https://github.com/OldDeLorean/FloorplanQA) |
 | [GeoBIM Benchmark 2019](https://3d.bk.tudelft.nl/projects/geobim-benchmark/) | IFC and CityGML interoperability benchmark with test models | 2019 | Varies | [Paper](https://doi.org/10.5194/isprs-archives-XLII-2-W13-1339-2019) |
 | [IFC-Bench](https://huggingface.co/datasets/sylvainHellin/ifc-bench) | 1,027 question-answer pairs over 37 of its 51 public IFC models for LLM evaluation | 2026 | CC BY 4.0 | [Paper](https://arxiv.org/abs/2605.01698) · [Code](https://github.com/sylvainHellin/cobbie) |
@@ -401,6 +427,7 @@
 - [awesome-bim](https://github.com/SikongSphere/awesome-bim): BIM software, libraries and tools.
 - [awesome-point-cloud-analysis](https://github.com/Yochengliu/awesome-point-cloud-analysis): Point cloud papers and datasets beyond buildings.
 - [Awesome Crack Detection](https://github.com/nantonzhang/Awesome-Crack-Detection): Crack detection papers, code and datasets.
+- [BIM Test Data STAC Catalog](https://github.com/rednotfound/bim-test-data-stac): Index of 562 public IFC, Revit, CAD, PDF, BCF and IDS files with the licence of each source.
 - [Building Data Genome Directory](https://github.com/buds-lab/building-data-directory): About 60 open datasets for building performance research.
 - [Open LiDAR Data](https://github.com/flai-ai/open-lidar-data): Open airborne LiDAR surveys of 15 European countries with download links.
 - [Satellite Image Datasets](https://github.com/satellite-image-deep-learning/datasets): Datasets for deep learning on satellite and aerial images.
