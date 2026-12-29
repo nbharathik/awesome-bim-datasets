@@ -27,7 +27,7 @@ body:
         - 3D City Models & Footprints
         - Energy & Building Performance
         - Construction & Inspection
-        - Synthetic Indoor Scenes
+        - Synthetic Buildings & Interiors
         - BIM Benchmarks & Machine Learning
     validations:
       required: true
@@ -41,3 +41,12 @@ body:
     attributes:
       label: Short description
       placeholder: e.g. 120 IFC models of school buildings with room labels
+  - type: input
+    id: year
+    attributes:
+      label: Release year
+  - type: textarea
+    id: links
+    attributes:
+      label: More links
+      description: Direct download, paper or code, one per line.

@@ -14,10 +14,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python scripts/build.py --check
-      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Check all links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/build.py --check --links
+      - name: Check new links
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main')
+        run: |
+          git fetch --depth 1 origin main
+          git show FETCH_HEAD:data/datasets.json > "$RUNNER_TEMP/main.json"
+          python scripts/build.py --check --links --base "$RUNNER_TEMP/main.json"

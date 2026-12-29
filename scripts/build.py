@@ -1,49 +1,76 @@
 #!/usr/bin/env python3
 """Validate and sort data/datasets.json, then generate README.md from it.
 
-  python scripts/build.py           validate, sort the data and write README.md
-  python scripts/build.py --check   fail if the data or README.md are out of date
-  python scripts/build.py --links   also report links that do not respond
+  python scripts/build.py                      validate, sort the data and write README.md
+  python scripts/build.py --check              fail if the data or README.md are out of date
+  python scripts/build.py --links              also check that every link works
+  python scripts/build.py --links --base FILE  only check links that are not in FILE, an older datasets.json
 """
 
 import argparse
 import json
 import re
+import socket
 import sys
 import time
+import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
+from multiprocessing.pool import ThreadPool
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://nbharathik.github.io/awesome-bim-datasets/"
-FIELDS = ("name", "category", "description", "license", "year", "url", "data", "paper", "code")
+FIELDS = ("name", "category", "description", "license", "access", "year", "added", "url", "data", "paper", "code")
 REQUIRED = ("name", "category", "description", "license", "url")
 LINKS = ("url", "data", "paper", "code")
+ACCESS = {"account": "free account", "request": "on request"}
 
 
 def load():
     data = json.loads((ROOT / "data/datasets.json").read_text(encoding="utf-8"))
     categories = {c["id"] for c in data["categories"]}
-    errors, names = [], set()
+    errors, names, urls = [], set(), set()
     for d in data["datasets"]:
         name = d.get("name", "?")
+        wrong = [k for k in FIELDS if k != "year" and not isinstance(d.get(k, ""), str)]
+        if wrong:
+            errors.append(f"{name}: {', '.join(wrong)} must be text in quotes. Leave out what you do not know")
+            continue
+        d.setdefault("added", time.strftime("%Y-%m"))
         errors += [f"{name}: missing {k}" for k in REQUIRED if not str(d.get(k, "")).strip()]
         errors += [f"{name}: unknown field {k}" for k in d if k not in FIELDS]
-        errors += [f"{name}: {k} must start with http" for k in LINKS if k in d and not d[k].startswith("http")]
+        errors += [f"{name}: {k} must be one link that starts with http:// or https://, without spaces"
+                   for k in LINKS if k in d and not re.fullmatch(r"https?://[^\s|]+", d[k])]
         if d.get("category") not in categories:
             errors.append(f"{name}: unknown category {d.get('category')}")
         if name.casefold() in names:
             errors.append(f"{name}: duplicate name")
+        if d.get("url") in urls:
+            errors.append(f"{name}: {d.get('url')} is already listed")
+        links = [d[k] for k in LINKS if k in d]
+        if len(links) > len(set(links)):
+            errors.append(f"{name}: the same link is used twice")
+        if d.get("access", "account") not in ACCESS:
+            errors.append(f"{name}: access must be account or request, or left out for a direct download")
+        if d.get("year", 2000) not in range(1900, 2100):
+            errors.append(f"{name}: year must be a number such as 2026, without quotes")
+        if not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", str(d["added"])):
+            errors.append(f"{name}: added must be a month such as 2026-01")
+        if d.get("description", "").endswith("."):
+            errors.append(f"{name}: remove the period at the end of the description")
         names.add(name.casefold())
+        urls.add(d.get("url"))
+    errors += [f"Related list {r.get('name', '?')}: needs name, url and note" for r in data["related"] if set(r) != {"name", "url", "note"}]
     if "\\u2014" in json.dumps(data):
         errors.append("Use a comma or colon instead of an em dash")
     if errors:
         sys.exit("\n".join(errors))
     order = [c["id"] for c in data["categories"]]
     data["datasets"] = sorted(({k: d[k] for k in FIELDS if k in d} for d in data["datasets"]),
-                              key=lambda d: (order.index(d["category"]), d["name"].casefold()))
+                              key=lambda d: (order.index(d["category"]), unicodedata.normalize("NFKD", d["name"]).casefold()))
     return data
 
 
@@ -67,7 +94,7 @@ def readme(data):
         "",
         "> A curated list of open datasets for Building Information Modeling (BIM) and the built environment.",
         "",
-        f"**[Search all {len(datasets)} datasets on the website]({SITE})** · "
+        f"**[Search all {len(datasets)} datasets on the website]({SITE})** · [Recently added]({SITE}?sort=added) · "
         "[Suggest a dataset](https://github.com/nbharathik/awesome-bim-datasets/issues/new?template=add-dataset.yml)",
         "",
         "## Contents",
@@ -79,10 +106,11 @@ def readme(data):
     for c, items in groups:
         if not items:
             continue
-        lines += [f"## {c['name']}", "", "| Dataset | Description | License | Links |", "| --- | --- | --- | --- |"]
+        lines += [f"## {c['name']}", "", "| Dataset | Description | Year | License | Links |", "| --- | --- | --- | --- | --- |"]
         for d in items:
+            license = d["license"] + (f", {ACCESS[d['access']]}" if "access" in d else "")
             links = " · ".join(f"[{k.title()}]({d[k]})" for k in ("data", "paper", "code") if k in d)
-            lines.append(f"| [{cell(d['name'])}]({d['url']}) | {cell(d['description'])} | {cell(d['license'])} | {links} |")
+            lines.append(f"| [{cell(d['name'])}]({d['url']}) | {cell(d['description'])} | {d.get('year', '')} | {cell(license)} | {links} |")
         lines.append("")
     lines += ["## Related lists", ""]
     lines += [f"- [{r['name']}]({r['url']}): {r['note']}." for r in data["related"]]
@@ -99,50 +127,68 @@ def readme(data):
     return "\n".join(lines)
 
 
-def status(url, tries=3):
+def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (link check; awesome-bim-datasets)"})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return response.status
-    except urllib.error.HTTPError as error:
-        return error.code
-    except Exception as error:
-        if tries > 1:
-            time.sleep(3)
-            return status(url, tries - 1)
-        return str(getattr(error, "reason", error))
+    with urllib.request.urlopen(request, timeout=30) as response:
+        path = lambda u: urllib.parse.urlsplit(u).path.strip("/")
+        return "unclear: redirects to the home page" if path(url) and not path(response.url) else "ok"
 
 
-def check_links(data):
-    urls = sorted({(d[k], d["name"]) for d in data["datasets"] for k in LINKS if k in d})
-    urls += [(r["url"], r["name"]) for r in data["related"]]
-    with ThreadPoolExecutor(8) as pool:
-        results = list(pool.map(lambda item: status(item[0]), urls))
-    broken = 0
-    for (url, name), code in zip(urls, results):
-        if code in (401, 403, 405, 429):
-            print(f"blocked {code}  {name}  {url}")
-        elif not isinstance(code, int) or code >= 400:
-            print(f"BROKEN  {code}  {name}  {url}")
-            broken += 1
-    print(f"Checked {len(urls)} links, {broken} broken.")
-    return broken
+def status(url, pauses=(5, 20, 0)):
+    """Return "ok", or "broken", "blocked" or "unclear" with the reason."""
+    doi = re.match(r"https?://doi\.org/(10\..+)", url)
+    if doi:  # ask the DOI registry, because many publishers block or limit automated requests
+        url = "https://doi.org/api/handles/" + urllib.parse.quote(urllib.parse.unquote(doi[1]))
+    for pause in pauses:
+        try:
+            return fetch(url)
+        except urllib.error.HTTPError as error:
+            if error.code in (403, 405, 406):
+                return f"blocked: {error.code}"
+            if 400 <= error.code < 500 and error.code != 429:
+                return f"broken: {error.code}"
+            result = f"unclear: {error.code}"
+        except Exception as error:
+            reason = getattr(error, "reason", error)
+            result = f"{'broken' if isinstance(reason, socket.gaierror) else 'unclear'}: {reason}"
+        time.sleep(pause)
+    return result
+
+
+def check_links(data, base=None):
+    collect = lambda data: {d[k]: d["name"] for d in data["related"] + data["datasets"] for k in LINKS if k in d}
+    old = collect(base) if base else {}
+    links = {url: name for url, name in collect(data).items() if url not in old}
+    hosts = defaultdict(list)
+    for url in links:
+        hosts[urllib.parse.urlsplit(url).netloc].append(url)
+    # One request at a time per host, so that no site is flooded.
+    with ThreadPool(16) as pool:
+        results = [r for part in pool.map(lambda urls: [(status(u), u) for u in urls], hosts.values(), 1) for r in part]
+    for result, url in sorted(results):
+        if result != "ok":
+            print(f"{result}  {links[url]}  {url}")
+    count = lambda kind: sum(result.startswith(kind) for result, _ in results)
+    print(f"Checked {len(results)} links: {count('broken')} broken, {count('unclear')} without a clear answer, "
+          f"{count('blocked')} closed to automated checks.")
+    return count("broken")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail if the data or README.md are out of date")
-    parser.add_argument("--links", action="store_true", help="check that every link responds")
+    parser.add_argument("--links", action="store_true", help="check that every link works")
+    parser.add_argument("--base", type=Path, help="with --links: skip links that are already in this older datasets.json")
     args = parser.parse_args()
     data = load()
     for name, text in {"data/datasets.json": dump(data), "README.md": readme(data)}.items():
         path = ROOT / name
         if not args.check:
-            path.write_text(text, encoding="utf-8", newline="\n")
+            path.write_bytes(text.encode("utf-8"))
         elif path.read_text(encoding="utf-8") != text:
             sys.exit(f"{name} is out of date. Run: python scripts/build.py")
     print(f"{len(data['datasets'])} datasets OK.")
-    if args.links and check_links(data):
+    if args.links and check_links(data, json.loads(args.base.read_text(encoding="utf-8")) if args.base else None):
         sys.exit(1)
 
 
