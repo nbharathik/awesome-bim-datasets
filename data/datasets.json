@@ -11,6 +11,7 @@
     {"id": "benchmark", "name": "BIM Benchmarks & Machine Learning"}
   ],
   "related": [
+    {"name": "Awesome AECO", "url": "https://github.com/awesome-aeco/Awesome-AECO", "note": "Open-source BIM, IFC, CAD and AEC software tools"},
     {"name": "Awesome CityGML", "url": "https://github.com/OloOcki/awesome-citygml", "note": "Open semantic 3D city models by country"},
     {"name": "OpenConstruction", "url": "https://www.openconstruction.org/", "note": "Catalog of construction and built-environment datasets"},
     {"name": "awesome-bim", "url": "https://github.com/SikongSphere/awesome-bim", "note": "BIM software, libraries and tools"},
