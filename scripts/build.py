@@ -155,6 +155,15 @@ def status(url, pauses=(5, 20, 0)):
     return result
 
 
+def check_site(urls, limit=600):
+    """Check the links of one site one by one, so that it is not flooded. Skip the rest after ten minutes."""
+    start, results = time.monotonic(), []
+    for url in urls:
+        late = time.monotonic() - start > limit
+        results.append(("unclear: skipped, the site is slow or not answering" if late else status(url), url))
+    return results
+
+
 def check_links(data, base=None):
     collect = lambda data: {d[k]: d["name"] for d in data["related"] + data["datasets"] for k in LINKS if k in d}
     old = collect(base) if base else {}
@@ -162,9 +171,8 @@ def check_links(data, base=None):
     hosts = defaultdict(list)
     for url in links:
         hosts[urllib.parse.urlsplit(url).netloc].append(url)
-    # One request at a time per host, so that no site is flooded.
     with ThreadPool(16) as pool:
-        results = [r for part in pool.map(lambda urls: [(status(u), u) for u in urls], hosts.values(), 1) for r in part]
+        results = [result for part in pool.map(check_site, hosts.values(), 1) for result in part]
     for result, url in sorted(results):
         if result != "ok":
             print(f"{result}  {links[url]}  {url}")
