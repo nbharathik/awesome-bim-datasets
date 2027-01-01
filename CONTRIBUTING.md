@@ -20,13 +20,15 @@ No time for a pull request? [Suggest a dataset](https://github.com/nbharathik/aw
    | `license` | As stated by the provider, e.g. `CC BY 4.0`, `Custom (research only)`, `Not specified` |
    | `url` | Main page of the dataset |
    | `year`, `data`, `paper`, `code` | Optional: release year, direct data link, paper, code |
+   | `access` | Only if the data is not a direct download: `account` (free account needed) or `request` (form, agreement or email) |
+   | `added` | Leave it out. The script fills in the current month |
 
-2. Run `python scripts/build.py`. It validates the data, sorts it and regenerates `README.md`.
+2. Run `python scripts/build.py` (Python 3.9 or newer, nothing to install). It validates the data, sorts it and regenerates `README.md`.
 3. Open a pull request with both files.
 
 ## What belongs here
 
-Data you can download or request that is about buildings, BIM or the built environment. Tools, libraries and papers without data do not.
+Data you can download or request free of charge that is about buildings, BIM or the built environment. Paid data, tools, libraries and papers without data do not belong here.
 
 ## Checks
 
@@ -38,6 +40,6 @@ python scripts/build.py --check
 python scripts/build.py --links
 ```
 
-The first fails if the data or README are out of date. The second reports links that do not respond. GitHub Actions runs the first on every push and the second every Monday.
+The first fails if the data or README are out of date. The second fails if a link is broken, and lists the links it could not check because the site is slow or closed to automated requests. GitHub Actions runs the first on every push, checks the new links of every branch and pull request, and checks all links every Monday.
 
 To preview the website, run `python -m http.server` in the repository and open http://localhost:8000.
