@@ -5,20 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awesome BIM Datasets</title>
 <meta name="description" content="A searchable, curated list of open datasets for Building Information Modeling (BIM) and the built environment.">
+<link rel="canonical" href="https://nbharathik.github.io/awesome-bim-datasets/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nbharathik.github.io/awesome-bim-datasets/">
 <meta property="og:title" content="Awesome BIM Datasets">
 <meta property="og:description" content="Search open datasets for BIM, IFC, point clouds, floorplans, city models, energy and construction.">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232457c5'/%3E%3Cpath d='M9 23V11l7-4 7 4v12M13 23v-6h6v6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fff; --surface: #fff; --ink: #17212b; --muted: #5a6573; --faint: #8a94a1;
+    --bg: #fff; --surface: #fff; --ink: #17212b; --muted: #5a6573; --faint: #66717f;
     --line: #e3e6eb; --accent: #2457c5; --accent-soft: #eaf0fc; color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f141a; --surface: #141b23; --ink: #e7ecf2; --muted: #9aa5b3; --faint: #6f7a88;
+      --bg: #0f141a; --surface: #141b23; --ink: #e7ecf2; --muted: #9aa5b3; --faint: #84909e;
       --line: #25303b; --accent: #86a9ff; --accent-soft: #18233a; color-scheme: dark;
     }
   }
@@ -32,7 +36,7 @@
   a:hover { text-decoration: underline; text-underline-offset: 2px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   button, input, select { font: inherit; color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
   header.wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 48px; padding-bottom: 28px; }
   h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; font-weight: 750; font-stretch: 118%; letter-spacing: -0.015em; }
@@ -43,13 +47,14 @@
   .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
   .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  main a { scroll-margin-top: 80px; }  /* keeps focused links clear of the sticky bar */
   .bar .wrap { display: flex; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
   #q { flex: 1; min-width: 0; height: 42px; padding: 0 14px 0 40px; font-size: 16px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a94a1' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center; border: 1px solid var(--line); border-radius: 10px; }
-  #q:focus, #sort:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); outline-offset: 0; }
+  #q::placeholder { color: var(--muted); }
+  #q:focus, .tools select:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); outline-offset: 0; }
   .seg { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
   .seg button { display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--muted); font-size: 14px; cursor: pointer; }
   .seg button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); }
-  #sort { height: 42px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 14px; }
 
   .cats { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; }
   .cats button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 32px; white-space: nowrap; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); font-size: 13.5px; cursor: pointer; }
@@ -57,9 +62,14 @@
   .cats button[aria-pressed=true] { color: var(--ink); border-color: var(--ink); }
   .n { color: var(--faint); font-weight: 400; font-variant-numeric: tabular-nums; }
   .dot { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
-  .count { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 18px; color: var(--muted); font-size: 14px; }
+  .tools select { height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .count { margin: 0; }
+  .plain { padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+  .plain:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .push { margin-left: auto; }
 
-  section { margin-top: 36px; }
+  section { margin-top: 32px; }
   h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 20px; font-weight: 650; font-stretch: 110%; letter-spacing: -0.01em; }
   h2 .dot { width: 10px; height: 10px; }
   h2 .n { font-size: 15px; }
@@ -70,30 +80,41 @@
   .desc { grid-area: desc; margin: 2px 0 0; color: var(--muted); }
   .lic, .year { color: var(--muted); font-size: 14px; }
   .lic { grid-area: lic; }
+  .acc { display: block; font-size: 13px; color: var(--faint); }
   .year { grid-area: year; text-align: right; font-variant-numeric: tabular-nums; }
-  .links { grid-area: links; display: flex; justify-content: flex-end; gap: 14px; font-size: 14px; font-weight: 500; }
+  .links { grid-area: links; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: flex-start; gap: 2px 14px; font-size: 14px; font-weight: 500; }
 
   .list .items { border-bottom: 1px solid var(--line); }
-  .list .item { display: grid; grid-template-columns: minmax(0, 1fr) 13rem 3rem 9rem; grid-template-areas: "name lic year links" "desc lic year links"; column-gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .list .item { display: grid; grid-template-columns: minmax(0, 1fr) 11rem 2.5rem 15rem; grid-template-areas: "name lic year links" "desc lic year links"; column-gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }
   .gallery .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-  .gallery .item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: "name name name" "desc desc desc" "year lic links"; row-gap: 8px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .gallery .item { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; grid-template-areas: "name name" "desc desc" "year lic" "links links"; row-gap: 8px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   .gallery .item:hover { border-color: var(--faint); }
   .gallery .desc { font-size: 14.5px; }
-  .gallery .lic, .gallery .year { align-self: end; font-size: 13px; text-align: left; }
+  .gallery .lic, .gallery .year { font-size: 13px; text-align: left; }
   .gallery .year:not(:empty) { margin-right: 12px; }
-  .gallery .links { align-self: end; margin-left: 12px; }
+  .gallery .links { justify-content: flex-start; }
 
   .cats button.none { opacity: 0.45; }
   .empty { padding: 48px 0; color: var(--muted); text-align: center; line-height: 1.9; }
-  .empty button { padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+  .related { margin-top: 56px; }
+  .related ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+  .related li { padding: 5px 0; }
   footer.wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 56px; padding-top: 20px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+  @media (max-width: 960px) {
+    .list .item { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name year" "desc desc" "lic lic" "links links"; row-gap: 4px; }
+    .list .links { justify-content: flex-start; gap: 2px 18px; }
+    .tools .count { flex: 1 0 100%; }
+    .tools .push { margin-left: 0; }
+  }
   @media (max-width: 720px) {
     header.wrap { padding-top: 28px; }
     .seg span { display: none; }
+    .tools { gap: 8px 6px; }
+    .tools .count { flex: 1 1 60%; }
+    .tools select { order: 1; flex: 1 1 28%; min-width: 0; height: 40px; padding: 0 2px; font-size: 16px; font-stretch: 84%; }
     .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .list .item { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name year" "desc desc" "lic links"; row-gap: 4px; }
   }
 </style>
 </head>
@@ -108,22 +129,30 @@
     <a class="btn primary" href="https://github.com/nbharathik/awesome-bim-datasets/issues/new?template=add-dataset.yml">Suggest a dataset</a>
   </div>
 </header>
-<div class="bar">
+<div class="bar" role="search">
   <div class="wrap">
     <label class="sr" for="q">Search datasets</label>
     <input id="q" type="search" placeholder="Search by name, format, task or license" autocomplete="off">
     <div class="seg" role="group" aria-label="View">
-      <button type="button" data-view="list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>List</span></button>
-      <button type="button" data-view="gallery"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Gallery</span></button>
+      <button type="button" data-view="list" aria-label="List"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>List</span></button>
+      <button type="button" data-view="gallery" aria-label="Gallery"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Gallery</span></button>
     </div>
-    <label class="sr" for="sort">Sort</label>
-    <select id="sort"><option value="az">A-Z</option><option value="new">Newest</option></select>
   </div>
 </div>
 <main class="wrap">
   <div class="cats" id="cats" role="group" aria-label="Category"></div>
-  <p class="count" id="count" aria-live="polite"></p>
+  <div class="tools">
+    <p class="count"><span id="count" aria-live="polite"></span> <button type="button" class="plain" id="clear" hidden>Clear filters</button></p>
+    <label class="sr" for="lic">License</label>
+    <select class="push" id="lic"><option value="">Any license</option><option value="open">Open license</option><option value="nc">Non-commercial or research only</option><option value="check">Other or not stated</option></select>
+    <label class="sr" for="get">Access</label>
+    <select id="get"><option value="">Any access</option><option value="direct">Direct download</option><option value="account">Free account</option><option value="request">On request</option></select>
+    <label class="sr" for="sort">Sort</label>
+    <select id="sort"><option value="az">By category</option><option value="new">Newest first</option><option value="added">Recently added</option></select>
+    <button type="button" class="plain" id="csv">Download CSV</button>
+  </div>
   <div id="list"><noscript><p class="empty">Turn on JavaScript, or browse the <a href="https://github.com/nbharathik/awesome-bim-datasets#readme">list on GitHub</a>.</p></noscript></div>
+  <section class="related" id="related" hidden></section>
 </main>
 <footer class="wrap">
   <span>Licenses are shown as stated by each provider. Check the source before use.</span>
@@ -134,67 +163,123 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ISSUE = "https://github.com/nbharathik/awesome-bim-datasets/issues/new?template=add-dataset.yml";
 const params = new URLSearchParams(location.search);
-const state = { q: params.get("q") || "", c: params.get("c") || "", sort: params.get("sort") || "az", view: params.get("view") || "list" };
-let data, names;
+const pick = (key, options) => options.includes(params.get(key)) ? params.get(key) : options[0];
+const state = { q: params.get("q") || "", c: params.get("c") || "", lic: pick("lic", ["", "open", "nc", "check"]),
+  get: pick("get", ["", "direct", "account", "request"]), sort: pick("sort", ["az", "new", "added"]), view: pick("view", ["list", "gallery"]) };
+let data, names, shown = [], timer;
+
+// Name of the platform behind a link, shown as the label of the main link.
+const SITES = [["GitHub", /github\.com/], ["GitLab", /gitlab/], ["Hugging Face", /huggingface\.co|10\.57967/], ["Zenodo", /zenodo/], ["Figshare", /figshare/],
+  ["Kaggle", /kaggle\.com/], ["Mendeley", /mendeley|10\.17632/], ["Dataverse", /dataverse|10\.7910|10\.60776/],
+  ["mediaTUM", /mediatum|10\.14459/], ["Dryad", /datadryad|10\.5061|10\.6078|10\.7941/], ["4TU", /4tu\.nl|10\.4121/], ["IEEE DataPort", /ieee-dataport|10\.21227/], ["OSF", /osf\.io|10\.17605/]];
+const site = u => (SITES.find(([, pattern]) => pattern.test(u)) || ["Website"])[0];
+
+// How to get the data. Entries without "access" are direct downloads.
+const ACCESS = { account: "Free account", request: "On request" };
+
+// Groups for the license filter. The exact license is always shown next to the dataset.
+const license = l => /non-commercial|\bNC\b|academic|research|(matterport3d|scannet) terms/i.test(l) ? "nc"
+  : /not specified|varies|\bND\b|^custom(?! \((free|reuse))|rules/i.test(l) ? "check" : "open";
+
+// Same spelling for search and data: no accents or punctuation, one form of British and American words.
+const fold = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/licence/g, "license")
+  .replace(/(label|model)l/g, "$1").replace(/(col|behavi|neighb)our/g, "$1or").replace(/iz/g, "is").replace(/×/g, "x").replace(/[^\p{L}\p{N}.]+/gu, " ").trim();
 
 fetch("data/datasets.json").then(r => r.json()).then(d => {
   data = d;
   names = Object.fromEntries(d.categories.map(c => [c.id, c.name]));
-  d.datasets.forEach(x => x.text = [x.name, x.description, x.license, names[x.category], x.year].join(" ").toLowerCase());
+  if (!names[state.c]) state.c = "";
+  d.datasets.forEach(x => {
+    const links = ["url", "data", "paper", "code"].filter(k => x[k]).map(k => site(x[k]));
+    const words = fold([x.name, x.description, x.license, ACCESS[x.access], names[x.category], x.year, ...links].join(" ")).split(" ");
+    x.text = words.join(" ");
+    x.joined = words.map((_, i) => " " + words.slice(i, i + 3).join("")).join("");  // lets "pointcloud" find "point cloud"
+  });
+  $("#cats").innerHTML = [{ id: "", name: "All" }, ...d.categories].map(c =>
+    `<button type="button" data-c="${c.id}" data-cat="${c.id}">${c.id ? '<i class="dot"></i>' : ""}${esc(c.name)} <span class="n"></span></button>`).join("");
+  $("#related").innerHTML = "<h2>Related lists</h2><ul>" + d.related.map(r => `<li><a href="${esc(r.url)}">${esc(r.name)}</a>: ${esc(r.note)}</li>`).join("") + "</ul>";
+  $("#related").hidden = false;
   $("#q").value = state.q;
+  $("#lic").value = state.lic;
+  $("#get").value = state.get;
   $("#sort").value = state.sort;
   render();
 }).catch(() => {
-  $("#list").innerHTML = '<p class="empty">The data could not be loaded. Open this page through a web server, for example <code>python -m http.server</code>.</p>';
+  $("#list").innerHTML = '<p class="empty">The data could not be loaded. Try again, or browse the <a href="https://github.com/nbharathik/awesome-bim-datasets#readme">list on GitHub</a>.</p>';
 });
 
 function item(x, flat) {
-  const links = ["data", "paper", "code"].filter(k => x[k]).map(k => `<a href="${esc(x[k])}">${k[0].toUpperCase() + k.slice(1)}</a>`).join("");
+  const link = (u, label) => `<a href="${esc(u)}" aria-label="${esc(label)}: ${esc(x.name)}">${label}</a>`;
+  const links = link(x.url, site(x.url)) + ["data", "paper", "code"].filter(k => x[k]).map(k => link(x[k], k[0].toUpperCase() + k.slice(1))).join("");
   const cat = flat ? `<span class="cat" data-cat="${x.category}"><i class="dot"></i>${esc(names[x.category])}</span>` : "";
   return `<article class="item"><h3><a href="${esc(x.url)}">${esc(x.name)}</a>${cat}</h3><p class="desc">${esc(x.description)}</p>`
-    + `<span class="lic">${esc(x.license)}</span><span class="year">${x.year || ""}</span><span class="links">${links}</span></article>`;
+    + `<span class="lic">${esc(x.license)}${x.access ? `<span class="acc">${ACCESS[x.access]}</span>` : ""}</span><span class="year">${x.year || ""}</span><span class="links">${links}</span></article>`;
 }
 
-function group(items, c) {
-  const title = c ? `<h2 data-cat="${c.id}"><i class="dot"></i>${esc(c.name)} <span class="n">${items.length}</span></h2>` : "";
-  return `<section>${title}<div class="items">${items.join("")}</div></section>`;
+function sections(items) {
+  if (state.sort === "az") return data.categories.map(c => ({ title: c.name, cat: c.id, items: items.filter(x => x.category === c.id) }));
+  const key = state.sort === "new" ? "year" : "added";
+  const value = x => String(x[key] || "");
+  const title = v => !v ? "No date" : key === "year" ? v : new Date(v + "-15").toLocaleDateString("en", { month: "long", year: "numeric" });
+  const sorted = [...items].sort((a, b) => value(b).localeCompare(value(a)) || a.name.localeCompare(b.name));
+  return [...new Set(sorted.map(value))].map(v => ({ title: title(v), items: sorted.filter(x => value(x) === v) }));
 }
 
 function render() {
-  const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const found = data.datasets.filter(x => terms.every(t => x.text.includes(t)));
-  const items = found.filter(x => !state.c || x.category === state.c);
-  $("#cats").innerHTML = [{ id: "", name: "All" }, ...data.categories].map(c => {
-    const n = found.filter(x => !c.id || x.category === c.id).length;
-    return `<button type="button" data-c="${c.id}" data-cat="${c.id}" aria-pressed="${c.id === state.c}"${n ? "" : ' class="none"'}>`
-      + `${c.id ? '<i class="dot"></i>' : ""}${esc(c.name)} <span class="n">${n}</span></button>`;
-  }).join("");
-  let html = "";
-  if (state.sort === "new") {
-    const sorted = [...items].sort((a, b) => (b.year || 0) - (a.year || 0) || a.name.localeCompare(b.name));
-    if (sorted.length) html = group(sorted.map(x => item(x, true)));
-  } else {
-    for (const c of data.categories) {
-      const matches = items.filter(x => x.category === c.id);
-      if (matches.length) html += group(matches.map(x => item(x)), c);
-    }
-  }
+  const terms = fold(state.q).split(" ").filter(Boolean);
+  const found = data.datasets.filter(x => (!state.lic || license(x.license) === state.lic) && (!state.get || (x.access || "direct") === state.get)
+    && terms.every(t => x.text.includes(t) || x.joined.includes(" " + t)));
+  shown = found.filter(x => !state.c || x.category === state.c);
+  document.querySelectorAll("#cats button").forEach(b => {
+    const n = found.filter(x => !b.dataset.c || x.category === b.dataset.c).length;
+    b.setAttribute("aria-pressed", b.dataset.c === state.c);
+    b.classList.toggle("none", !n);
+    b.lastElementChild.textContent = n;
+  });
   $("#list").className = state.view;
-  const where = state.c ? ` in ${esc(names[state.c])}` : "";
-  $("#list").innerHTML = html || `<p class="empty">No datasets${where} match “${esc(state.q)}”.<br>`
-    + `<button type="button" data-reset>Show all datasets</button> or <a href="${ISSUE}">suggest a dataset</a>.</p>`;
-  $("#count").textContent = items.length === data.datasets.length ? `${items.length} datasets` : `${items.length} of ${data.datasets.length} datasets`;
+  $("#list").innerHTML = sections(shown).filter(s => s.items.length).map(s =>
+    `<section><h2${s.cat ? ` data-cat="${s.cat}"><i class="dot"></i>` : ">"}${esc(s.title)} <span class="n">${s.items.length}</span></h2>`
+    + `<div class="items">${s.items.map(x => item(x, !s.cat)).join("")}</div></section>`).join("")
+    || `<p class="empty">No datasets match${state.q ? ` “${esc(state.q)}”` : " these filters"}${state.c ? ` in ${esc(names[state.c])}` : ""}${state.q && (state.lic || state.get) ? " with these filters" : ""}.<br>`
+    + `<button type="button" class="plain" data-reset>Show all datasets</button> or <a href="${ISSUE}">suggest a dataset</a>.</p>`;
+  $("#count").textContent = shown.length === data.datasets.length ? `${shown.length} datasets` : `${shown.length} of ${data.datasets.length} datasets`;
+  $("#clear").hidden = !(state.q || state.c || state.lic || state.get);
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
-  const defaults = { sort: "az", view: "list" };
-  const p = new URLSearchParams(Object.entries(state).filter(([k, v]) => v && v !== defaults[k]));
-  history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const defaults = { sort: "az", view: "list" };
+    const p = new URLSearchParams(Object.entries(state).filter(([k, v]) => v && v !== defaults[k]));
+    history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+  }, 150);
 }
 
-$("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
-$("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
-$("#list").addEventListener("click", e => {
-  if (e.target.closest("[data-reset]")) { state.q = state.c = $("#q").value = ""; render(); }
+function reset() {
+  state.q = state.c = state.lic = state.get = $("#q").value = $("#lic").value = $("#get").value = "";
+  render();
+  $("#cats button").focus();
+}
+
+function csv() {
+  const fields = ["name", "category", "description", "license", "access", "year", "url", "data", "paper", "code"];
+  const quote = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = shown.map(x => fields.map(k => quote(k === "category" ? names[x.category] : k === "access" ? x.access || "direct" : x[k])).join(","));
+  const file = new Blob(["\ufeff" + [fields.join(","), ...rows].join("\r\n") + "\r\n"], { type: "text/csv" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(file), download: "bim-datasets.csv" });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$("#q").addEventListener("input", e => {
+  state.q = e.target.value;
+  render();
+  scrollTo(0, Math.min(scrollY, $("header").offsetHeight));  // the search bar is sticky, so go back up to the first hits
 });
+$("#lic").addEventListener("change", e => { state.lic = e.target.value; render(); });
+$("#get").addEventListener("change", e => { state.get = e.target.value; render(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+$("#clear").addEventListener("click", reset);
+$("#csv").addEventListener("click", csv);
+$("#list").addEventListener("click", e => { if (e.target.closest("[data-reset]")) reset(); });
 $("#cats").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (b) { state.c = b.dataset.c; render(); }
@@ -204,7 +289,7 @@ $(".seg").addEventListener("click", e => {
   if (b) { state.view = b.dataset.view; render(); }
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); }
 });
 </script>
 </body>
