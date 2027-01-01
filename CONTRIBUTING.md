@@ -28,7 +28,7 @@ No time for a pull request? [Suggest a dataset](https://github.com/nbharathik/aw
 
 ## What belongs here
 
-Data you can download or request that is about buildings, BIM or the built environment. Tools, libraries and papers without data do not.
+Data you can download or request free of charge that is about buildings, BIM or the built environment. Paid data, tools, libraries and papers without data do not belong here.
 
 ## Checks
 
